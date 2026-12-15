@@ -1,58 +1,83 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sinuratanting
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website profil dan layanan **VTS (Vessel Traffic Service) Merak**, lengkap dengan panel admin untuk mengelola isi website tanpa mengubah kode.
 
-## About Laravel
+![Halaman Home](docs/screenshots/home.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Halaman publik**
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Profil: sejarah, visi dan misi, tugas dan fungsi, serta struktur organisasi
+- Dasar hukum: regulasi, manual, dan standar, dikelompokkan per kategori
+- Publikasi: area pelayanan, informasi cuaca, tata cara, syarat layanan, dan berita
+- Pelayanan: PNBP rambu dan dokumen SOP
+- Produk dan kontak, termasuk peta lokasi
 
-## Learning Laravel
+**Panel admin**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Login dan ganti password
+- Dashboard ringkasan data dan kelengkapan konten
+- Kelola visi misi, struktur, dokumen dasar hukum, area pelayanan, tata cara, syarat layanan, PNBP, SOP, kontak, sosial media, gambar, dan video
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Dashboard admin | Kelola kontak |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Kontak](docs/screenshots/kontak.png) |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+- Laravel 13 (PHP 8.4.1 atau lebih baru)
+- Blade, Vite, dan Tailwind CSS 4
+- AdminLTE untuk panel admin
+- SQLite (bawaan) atau MySQL
+- Docker dan Cloudflare Tunnel (opsional)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
+
+Prasyarat: PHP 8.4.1+, Composer, Node.js, dan Git.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/angfdzr/sinuratanting.git
+cd sinuratanting
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000`. Halaman admin ada di `/login`. Akun awal dibuat oleh `database/seeders/DatabaseSeeder.php`, jadi atur kredensialnya sendiri dan ganti password setelah login pertama.
 
-## Contributing
+## Docker
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+docker compose up -d --build
+docker compose exec app php artisan migrate --force
+docker compose exec app php artisan storage:link
+```
 
-## Code of Conduct
+Isi `.env` dengan `APP_KEY`, `DB_*`, `DB_ROOT_PASSWORD`, dan `TUNNEL_TOKEN`. Untuk produksi gunakan `APP_ENV=production` dan `APP_DEBUG=false`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Struktur singkat
 
-## Security Vulnerabilities
+| Folder | Isi |
+| --- | --- |
+| `app/Http/Controllers` | Logika halaman admin dan publik |
+| `app/Models` | Model data |
+| `resources/views` | Tampilan Blade (publik, admin, komponen) |
+| `routes/web.php` | Daftar rute |
+| `database/migrations` | Struktur tabel |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Catatan
 
-## License
+- Halaman Sejarah, Tugas dan Fungsi, Informasi Cuaca, Berita, dan Produk ditulis langsung di berkas Blade pada `resources/views/Users`.
+- Dokumen dasar hukum hanya tampil di halaman publik untuk kategori dengan ID 1, 3, 5, 6, dan 9.
+- Panduan penggunaan lengkap tersedia di manual book proyek ini.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Kontribusi
+
+Saran dan perbaikan dipersilakan lewat issue atau pull request.
