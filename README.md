@@ -75,8 +75,6 @@ Isi `.env` dengan `APP_KEY`, `DB_*`, `DB_ROOT_PASSWORD`, dan `TUNNEL_TOKEN`. Unt
 ## Catatan
 
 - Halaman Sejarah, Tugas dan Fungsi, Informasi Cuaca, Berita, dan Produk ditulis langsung di berkas Blade pada `resources/views/Users`.
-- Dokumen dasar hukum hanya tampil di halaman publik untuk kategori dengan ID 1, 3, 5, 6, dan 9.
-- Panduan penggunaan lengkap tersedia di manual book proyek ini.
 
 ## Kontribusi
 
